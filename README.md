@@ -30,6 +30,7 @@ KPI_AUTH_URL=http://localhost:3001
 | ------ | ----------------------------------------- | ------------------------------------------ |
 | GET    | `/health`                                 | Always returns 200 with {"status": "ok"}   |
 | GET    | `/group/all`                              | Full groups array (groups.json)            |
+| GET    | `/api/integration/voteoss/groups`         | Same array, as api.kpi.ua serves it        |
 | GET    | `/api/ticket`                             | KPI-ID ticket exchange                     |
 | GET    | `/api/integration/voteoss/students/:id`   | Campus student data                        |
 | GET    | `/students`                               | Cheat sheet — all tickets + live previews  |

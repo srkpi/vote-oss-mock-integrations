@@ -9,6 +9,7 @@
  * ├──────────────────────────────────────────────────────────────────────────┤
  * │  GET /health                            → { status: "ok"}                │
  * │  GET /group/all                         → raw groups.json array          │
+ * │  GET /api/integration/voteoss/groups    → raw groups.json array          │
  * │  GET /api/ticket?ticketId=&appId=&...   → { data: KpiIdUserInfo }        │
  * │  GET /api/integration/voteoss/students/:STUDENT_ID → CampusUserInfo      │
  * │  GET /students                          → cheat-sheet (all tickets)      │
@@ -461,7 +462,7 @@ const send400 = (res: http.ServerResponse, msg: string) => json(res, 400, { erro
 // Route handlers
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** GET /group/all – return the raw groups array (same file, fixFacultyName not applied here
+/** GET /group/all and /api/integration/voteoss/groups – return the raw groups array (same file, fixFacultyName not applied here
  *  intentionally, so the real app's ingest logic is exercised end-to-end). */
 function handleGroupAll(_req: http.IncomingMessage, res: http.ServerResponse): void {
   json(res, 200, ALL_GROUPS);
@@ -572,7 +573,7 @@ const server = http.createServer((req, res) => {
     return json(res, 200, { status: 'ok' });
   }
 
-  if (pathname === '/group/all') {
+  if (pathname === '/group/all' || pathname === '/api/integration/voteoss/groups') {
     return handleGroupAll(req, res);
   }
 
@@ -602,6 +603,7 @@ server.listen(PORT, () => {
   console.log('  Routes:');
   console.log(`    GET  ${base}/health`);
   console.log(`    GET  ${base}/group/all`);
+  console.log(`    GET  ${base}/api/integration/voteoss/groups`);
   console.log(`    GET  ${base}/api/ticket?ticketId=s1&appId=x&appSecret=y`);
   console.log(`    GET  ${base}/api/integration/voteoss/students/:STUDENT_ID`);
   console.log(`    GET  ${base}/students`);
